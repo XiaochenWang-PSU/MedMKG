@@ -12,6 +12,8 @@ To ensure the conciseness of the resulting graph, we further employ a pruning st
 This repository contains:
 - `MedMKG.csv` — biomedical triplets: Head, Relation, Tail, Head_Name, Tail_Name
 - `image_mapping.csv` — image ID to **relative path** mappings
+- `kg_construction/` — code that builds MedMKG from MIMIC-CXR (MetaMap entity linking + LLM concept disambiguation and relation extraction, NaF image filtering, UMLS relations); see [Knowledge Graph Construction](#knowledge-graph-construction)
+- `scripts/download_mimic_subset.py` — downloads only the MIMIC-CXR-JPG images MedMKG uses; see [DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)
 
 **Note:** The images themselves are **not included**. You do **not** need the full 570 GB MIMIC-CXR-JPG: with your own PhysioNet access, [`scripts/download_mimic_subset.py`](scripts/download_mimic_subset.py) downloads only the 22,671 images MedMKG uses (~38 GB), or only the 4,868 images that appear in the triplets (~8 GB). See **[DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)** for step-by-step instructions.
 
