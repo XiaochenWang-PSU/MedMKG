@@ -1,0 +1,10 @@
+# Step 0 (report selection)
+torch
+open_clip_torch
+scikit-learn
+scipy
+numpy
+tqdm
+# Step 1 (LLM calls)
+openai>=1.0
+# Steps 2-4 and build_umls_db.py use only the Python standard library.

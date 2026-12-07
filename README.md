@@ -83,6 +83,10 @@ print(kg_df.head())
 
 ```
 
+## Knowledge Graph Construction
+
+The code that builds MedMKG from MIMIC-CXR is in [`kg_construction/`](kg_construction/): report de-duplication with MedCSP-CLIP + DBSCAN, two-stage concept extraction (MetaMap entity linking + LLM disambiguation and relation labelling), semantic-type filtering, Neighbor-aware Filtering (NaF), and UMLS concept-concept relations. See [kg_construction/README.md](kg_construction/README.md) for requirements and step-by-step commands.
+
 ## Benchmark Instruction
 
 We cover codes for three downstream tasks detailed in our paper, including link prediction, knowledge-augmented visual question answering, and knowledge-augmented text-image retrieval. You may check the three folders and execute the following:
