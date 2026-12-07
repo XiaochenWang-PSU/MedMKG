@@ -13,15 +13,15 @@ This repository contains:
 - `MedMKG.csv` — biomedical triplets: Head, Relation, Tail, Head_Name, Tail_Name
 - `image_mapping.csv` — image ID to **relative path** mappings
 
-**Note:** The images themselves are **not included**. Users must download MIMIC-CXR-JPG separately and specify their local path.
+**Note:** The images themselves are **not included**. You do **not** need the full 570 GB MIMIC-CXR-JPG: with your own PhysioNet access, [`scripts/download_mimic_subset.py`](scripts/download_mimic_subset.py) downloads only the 22,671 images MedMKG uses (~38 GB), or only the 4,868 images that appear in the triplets (~8 GB). See **[DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)** for step-by-step instructions.
 
 
 ## 📦 About MIMIC-CXR-JPG
 
 **MIMIC-CXR-JPG** is a large publicly available dataset of chest radiographs in JPEG format, sourced from the Beth Israel Deaconess Medical Center in Boston.
 
-- **URL:** [https://physionet.org/content/mimic-cxr-jpg/2.1.0/](https://physionet.org/content/mimic-cxr-jpg/2.1.0/)
-- **Total uncompressed size:** 570.3 GB
+- **URL:** [https://physionet.org/content/mimic-cxr-jpg/2.0.0/](https://physionet.org/content/mimic-cxr-jpg/2.0.0/) (`image_mapping.csv` uses version 2.0.0 paths)
+- **Total uncompressed size:** 570.3 GB (the MedMKG subset is ~38 GB)
 
 ### Access Instructions
 
@@ -30,14 +30,23 @@ To use the image data, you **must** request access and agree to the data use agr
 2. You will **not attempt to reidentify individuals**.
 3. Any publication using the data will **make the relevant code available**.
 
-**Download options:**
-- [ZIP download](https://physionet.org/files/mimic-cxr-jpg/2.1.0/)
-- Google BigQuery access
-- Google Cloud Storage Browser access
-- Command-line download:
-  
-  ```bash
-  wget -r -N -c -np --user your_username --ask-password https://physionet.org/files/mimic-cxr-jpg/2.1.0/
+**Download only the MedMKG images (recommended):**
+
+```bash
+# Test with 5 images, then drop --limit to download all 22,671 (~38 GB)
+python scripts/download_mimic_subset.py --user YOUR_PHYSIONET_USERNAME --out /path/to/medmkg_data --limit 5
+
+# Check that everything arrived
+python scripts/download_mimic_subset.py --method verify --out /path/to/medmkg_data
+```
+
+Then use `/path/to/medmkg_data` as `local_root` below. Full instructions, a plain `wget` alternative, Google Cloud access and troubleshooting are in [DATA_DOWNLOAD.md](DATA_DOWNLOAD.md).
+
+**Full dataset (only if you need all of MIMIC-CXR-JPG):**
+
+```bash
+wget -r -N -c -np --user your_username --ask-password https://physionet.org/files/mimic-cxr-jpg/2.0.0/
+```
 
 
 
@@ -55,8 +64,9 @@ mapping_path = "image_mapping.csv"
 kg_df = pd.read_csv(kg_path)
 mapping_df = pd.read_csv(mapping_path)
 
-# Local path to downloaded MIMIC-CXR images
-local_root = "/path/to/your/mimic-cxr-jpg"
+# Folder that contains physionet.org/files/mimic-cxr-jpg/...
+# (the --out of download_mimic_subset.py, or the folder you ran wget in)
+local_root = "/path/to/medmkg_data"
 
 # Map image IDs to full paths
 iid_to_path = {
